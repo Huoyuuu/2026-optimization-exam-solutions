@@ -5,6 +5,8 @@ typst compile --root . book/exams.typ "最优化方法_往年试卷_数字版.pd
 typst compile --root . book/main.typ "最优化方法_往年试题_参考解析.pdf" || goto :err
 python scripts/by_year.py || goto :err
 typst compile --root . book/years.typ "最优化方法_往年试题_按年解答.pdf" || goto :err
+typst compile --root . book/print-main.typ "打印版/最优化方法_往年试题_参考解析_打印版.pdf" || goto :err
+typst compile --root . book/print-years.typ "打印版/最优化方法_往年试题_按年解答_打印版.pdf" || goto :err
 echo 完成
 pause
 exit /b 0
