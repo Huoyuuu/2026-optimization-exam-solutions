@@ -1,5 +1,5 @@
 #import "/book/lib.typ": *
-#show: conf.with(compact: true, course: [最优化方法#h(0.6em)往年试题参考解析])
+#show: conf.with(course: [最优化方法#h(0.6em)往年试题参考解析])
 #show heading.where(level: 2): it => { pred-counter.update(0); it }
 
 #include "/book/front.typ"
