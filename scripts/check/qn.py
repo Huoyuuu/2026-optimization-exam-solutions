@@ -50,6 +50,11 @@ def dfp(name, f, X, x0, iters=2, given=None):
         sy = sp.simplify((s.T * y)[0])
         Hy = sp.simplify(H * y)
         yHy = sp.simplify((y.T * Hy)[0])
+        Hg = sp.simplify(H * gn)
+        yHg = sp.simplify((y.T * Hg)[0])
+        pd = sp.simplify(-Hg + yHg / yHy * Hy)
+        print(f"        [直接法] s^T g{k + 1}={sp.simplify((s.T * gn)[0])} H{k}g{k + 1}={fmt(Hg)} H{k}y{k}={fmt(Hy)}"
+              f" y^T H g={yHg} y^T H y={yHy} 系数={sp.simplify(yHg / yHy)} p{k + 1}={fmt(pd)}")
         A, B = sp.simplify(s * s.T / sy), sp.simplify(Hy * Hy.T / yHy)
         H = sp.simplify(H + A - B)
         print(f"        s{k}={fmt(s)} y{k}={fmt(y)} s^T y={sy} H y={fmt(Hy)} y^T H y={yHy}")
